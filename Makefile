@@ -11,13 +11,14 @@
 
 CC      ?= cc
 CFLAGS  ?= -O3
-CFLAGS  += -std=gnu11 -Wall -Wextra -pedantic
-LDLIBS  += -lm -lpthread
+# Kept separate from CFLAGS so "make CFLAGS=..." doesn't drop them.
+WARN    = -std=gnu11 -Wall -Wextra -pedantic
+LIBS    = -lm -lpthread
 PREFIX  ?= /usr/local
 BINDIR  ?= $(PREFIX)/bin
 
 ifeq ($(NATIVE),1)
-CFLAGS  += -march=native
+WARN    += -march=native
 endif
 
 PROGS = twz-point twz-generator twz-generator-threaded datapoints-watkins
@@ -26,19 +27,19 @@ DATA  = DATA/DATA.TW1 DATA/DATA.TW2 DATA/DATA.TW3 DATA/DATA.TW4
 all: $(PROGS)
 
 twz.o: twz.c twz.h $(DATA)
-	$(CC) $(CFLAGS) -c -o $@ twz.c
+	$(CC) $(WARN) $(CFLAGS) -c -o $@ twz.c
 
 twz-point: twz-point.c twz.o twz.h
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ twz-point.c twz.o $(LDLIBS)
+	$(CC) $(WARN) $(CFLAGS) $(LDFLAGS) -o $@ twz-point.c twz.o $(LDLIBS) $(LIBS)
 
 twz-generator: twz-generator.c twz.o twz.h
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ twz-generator.c twz.o $(LDLIBS)
+	$(CC) $(WARN) $(CFLAGS) $(LDFLAGS) -o $@ twz-generator.c twz.o $(LDLIBS) $(LIBS)
 
 twz-generator-threaded: twz-generator.c twz.o twz.h
-	$(CC) $(CFLAGS) -DTWZ_THREADED $(LDFLAGS) -o $@ twz-generator.c twz.o $(LDLIBS)
+	$(CC) $(WARN) $(CFLAGS) -DTWZ_THREADED $(LDFLAGS) -o $@ twz-generator.c twz.o $(LDLIBS) $(LIBS)
 
 datapoints-watkins: datapoints-watkins.c twz.o twz.h
-	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ datapoints-watkins.c twz.o $(LDLIBS)
+	$(CC) $(WARN) $(CFLAGS) $(LDFLAGS) -o $@ datapoints-watkins.c twz.o $(LDLIBS) $(LIBS)
 
 test: all
 	@sh tests/run-tests.sh
