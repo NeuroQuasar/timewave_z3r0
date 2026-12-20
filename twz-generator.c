@@ -10,7 +10,7 @@
  *  - threads split the rows of the window between them instead of
  *    busy-waiting on one thread per number set, so they scale to any
  *    number of cores and no longer spin at 100% CPU while idle;
- *  - rows are computed as start - k*step, so the time column no longer
+ *  - rows are computed as start - k*step (k*step taken in minutes), so the time column no longer
  *    drifts from accumulated rounding error;
  *  - a zero or negative step is rejected (it used to loop forever);
  *  - CSV / TSV / SVG output, set selection, date column, date windows.
@@ -37,11 +37,17 @@
 #define BLOCK_ROWS 4096
 #define SVG_MAX_ROWS 5000000
 
+/* Days between row 0 and row k for a step given in minutes. Multiplying
+ * k by the step in minutes first is exact for whole-minute steps, so row
+ * times don't depend on how a pre-divided step in days rounds (or on
+ * whether the compiler fuses the multiply-add). */
+#define ROW_DAYS(k, step_min) (((long double)(k) * (step_min)) / 1440.0L)
+
 enum fmt { FMT_CSV, FMT_TSV, FMT_SVG, FMT_LEGACY };
 
 typedef struct {
 	const twz_ctx *ctx;
-	long double start, step;
+	long double start, step;   /* step in minutes */
 	unsigned sets;
 	int64_t first, count;      /* row range of the current block   */
 	long double *out;          /* count * TWZ_NUM_SETS values       */
@@ -120,7 +126,7 @@ static void *worker(void *arg)
 	/* Interleave rows so every thread gets a similar mix of cheap
 	 * (near zero) and expensive (far from zero) points. */
 	for (r = j->tid; r < j->count; r += j->nthreads) {
-		long double x = j->start - (long double)(j->first + r) * j->step;
+		long double x = j->start - ROW_DAYS(j->first + r, j->step);
 		for (s = 0; s < TWZ_NUM_SETS; s++)
 			if (j->sets & (1u << s))
 				j->out[r * TWZ_NUM_SETS + s] = twz_value(j->ctx, x, s);
@@ -215,7 +221,7 @@ static void write_svg(FILE *o, const long double *vals, int64_t n,
 {
 	const double W = 1200, H = 640, L = 90, R = 30, T = 60, B = 70;
 	const double pw = W - L - R, ph = H - T - B;
-	long double end = start - (long double)(n - 1) * step;
+	long double end = start - ROW_DAYS(n - 1, step);
 	long double ymax = 0, ystep, xstep, t, xlo, xhi;
 	int64_t r;
 	int s, legend = 0;
@@ -291,7 +297,7 @@ static void write_svg(FILE *o, const long double *vals, int64_t n,
 		        "stroke-linejoin=\"round\" points=\"", set_color[s]);
 		if (n <= cols * 2) {
 			for (r = 0; r < n; r++) {
-				long double x = start - (long double)r * step;
+				long double x = start - ROW_DAYS(r, step);
 				fprintf(o, "%.2f,%.2f ", XPOS(x), YPOS(vals[r * TWZ_NUM_SETS + s]));
 			}
 		} else {
@@ -303,10 +309,10 @@ static void write_svg(FILE *o, const long double *vals, int64_t n,
 					if (vals[r * TWZ_NUM_SETS + s] > vals[imax * TWZ_NUM_SETS + s]) imax = r;
 				}
 				if (imin > imax) { int64_t k = imin; imin = imax; imax = k; }
-				fprintf(o, "%.2f,%.2f ", XPOS(start - (long double)imin * step),
+				fprintf(o, "%.2f,%.2f ", XPOS(start - ROW_DAYS(imin, step)),
 				        YPOS(vals[imin * TWZ_NUM_SETS + s]));
 				if (imax != imin)
-					fprintf(o, "%.2f,%.2f ", XPOS(start - (long double)imax * step),
+					fprintf(o, "%.2f,%.2f ", XPOS(start - ROW_DAYS(imax, step)),
 					        YPOS(vals[imax * TWZ_NUM_SETS + s]));
 			}
 		}
@@ -455,7 +461,7 @@ int main(int argc, char *argv[])
 
 	if (!(minutes > 0))
 		die("STEP must be greater than zero", NULL);
-	step = minutes / 60.0L / 24.0L;   /* minutes -> days */
+	step = minutes;   /* rows use ROW_DAYS() to convert to days */
 
 	if (twz_init(&ctx, wf))
 		die("wave factor out of range (2-10000)", NULL);
@@ -464,7 +470,7 @@ int main(int argc, char *argv[])
 	if (start < end)
 		n = 0;
 	else {
-		long double rows = floorl((start - end) / step * (1.0L + 1e-12L)) + 1.0L;
+		long double rows = floorl((start - end) * 1440.0L / step * (1.0L + 1e-12L)) + 1.0L;
 		if (rows > 9e15L)
 			die("window/step combination produces too many rows", NULL);
 		n = (int64_t)rows;
@@ -541,7 +547,7 @@ int main(int argc, char *argv[])
 				            (int)nthreads, async);
 
 			for (k = 0; k < cnt; k++) {
-				d = start - (long double)(first + k) * step;
+				d = start - ROW_DAYS(first + k, step);
 				if (fmt == FMT_LEGACY) {
 					fprintf(o, "%.16Lf ,", d);
 					for (s = 0; s < TWZ_NUM_SETS; s++)
