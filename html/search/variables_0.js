@@ -1,7 +1,6 @@
 var searchData=
 [
-  ['_5flock1',['_lock1',['../structThreadStruct.html#a20611d1bc5d837a3b491d29386e5b392',1,'ThreadStruct']]],
-  ['_5flock2',['_lock2',['../structThreadStruct.html#aa5e40fbaac97ddc290980b146fe900c4',1,'ThreadStruct']]],
-  ['_5flock3',['_lock3',['../structThreadStruct.html#a98fc74d8a36447a30d23061a62e47f9a',1,'ThreadStruct']]],
-  ['_5flock4',['_lock4',['../structThreadStruct.html#aceafd3d14f493943a5db11e9229c5733',1,'ThreadStruct']]]
+  ['count_0',['count',['../structjob__t.html#ad35828604c57b0a852109456fc974072',1,'job_t']]],
+  ['created_1',['created',['../structbatch__t.html#aa401b3cacd25693e9bffde8494cbc141',1,'batch_t']]],
+  ['ctx_2',['ctx',['../structjob__t.html#a323a57777a64d03aabfb106cc25167ba',1,'job_t']]]
 ];

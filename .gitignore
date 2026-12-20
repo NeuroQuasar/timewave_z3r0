@@ -2,6 +2,7 @@
 twz-generator
 twz-generator-threaded
 twz-point
+datapoints-watkins
 
 # Object files
 *.o

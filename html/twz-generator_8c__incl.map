@@ -1,2 +1,19 @@
 <map id="twz&#45;generator.c" name="twz&#45;generator.c">
+<area shape="rect" id="Node000001" title="Calculate a running timewave over a window, for graphing." alt="" coords="266,5,389,31"/>
+<area shape="rect" id="Node000002" href="$twz_8h.html" title="Shared Timewave Zero calculation core." alt="" coords="12,79,69,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="279,33,83,81,82,76,278,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="93,79,161,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="296,33,174,76,172,71,294,28"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="185,79,269,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="313,33,256,73,253,68,310,29"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="294,79,361,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="330,31,330,65,325,65,325,31"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="385,79,456,104"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="344,29,396,68,393,72,341,33"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="480,79,551,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="358,28,473,71,471,76,357,33"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="575,79,650,104"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="374,28,563,75,561,80,373,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,76,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="43,104,43,138,38,138,38,104"/>
 </map>

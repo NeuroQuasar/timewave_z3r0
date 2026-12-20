@@ -1,0 +1,10 @@
+<map id="days_from_civil" name="days_from_civil">
+<area shape="rect" id="Node000001" title=" " alt="" coords="461,5,587,31"/>
+<area shape="rect" id="Node000002" href="$twz_8c.html#a3c43e94a6ce7f1dca8b801aba5abf089" title=" " alt="" coords="289,5,413,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="448,21,413,21,413,15,448,15"/>
+<area shape="rect" id="Node000003" href="$twz-generator_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="276,21,60,21,60,15,276,15"/>
+<area shape="rect" id="Node000004" href="$twz_8c.html#a641625b61a335ae31253a7b930cd109d" title=" " alt="" coords="108,31,241,56"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="276,31,242,36,241,31,275,26"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="94,32,60,25,61,20,95,26"/>
+</map>

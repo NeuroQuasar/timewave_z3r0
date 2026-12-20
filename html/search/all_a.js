@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['main',['main',['../datapoints-watkins_8c.html#a6288eba0f8e8ad3ab1544ad731eb7667',1,'main(void):&#160;datapoints-watkins.c'],['../twz-generator-threaded_8c.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;twz-generator-threaded.c'],['../twz-generator_8c.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;twz-generator.c'],['../twz-point_8c.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main(int argc, char *argv[]):&#160;twz-point.c']]],
-  ['mod_5f64',['mod_64',['../datapoints-watkins_8c.html#aa3f5373e059741baa21ff7b2bf4f1f2b',1,'datapoints-watkins.c']]],
-  ['mult_5fpower',['mult_power',['../twz-generator-threaded_8c.html#a4332cc88466edf2f357989d3a3c5486f',1,'mult_power(long double x, int64_t i):&#160;twz-generator-threaded.c'],['../twz-generator_8c.html#a4332cc88466edf2f357989d3a3c5486f',1,'mult_power(long double x, int64_t i):&#160;twz-generator.c'],['../twz-point_8c.html#a4332cc88466edf2f357989d3a3c5486f',1,'mult_power(long double x, int64_t i):&#160;twz-point.c']]]
+  ['n_0',['n',['../structbatch__t.html#a7bed90ccf7bfd45148cea494661e8e72',1,'batch_t']]],
+  ['need_5farg_1',['need_arg',['../twz-generator_8c.html#a757ae09aeaadbefe9859cb1c137e77af',1,'need_arg(int argc, char **argv, int *i):&#160;twz-generator.c'],['../twz-point_8c.html#a757ae09aeaadbefe9859cb1c137e77af',1,'need_arg(int argc, char **argv, int *i):&#160;twz-point.c']]],
+  ['nice_5fstep_2',['nice_step',['../twz-generator_8c.html#ab57852aca1ff213045d14afdf51db69a',1,'twz-generator.c']]],
+  ['nthreads_3',['nthreads',['../structjob__t.html#ab4d7a248df15e1ff902fc87406b6e32b',1,'job_t']]]
 ];

@@ -1,0 +1,11 @@
+<map id="die" name="die">
+<area shape="rect" id="Node000001" title=" " alt="" coords="244,23,287,48"/>
+<area shape="rect" id="Node000002" href="$twz-generator_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,23,60,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,23,195,13,152,8,109,13,61,27,59,22,107,8,152,3,197,8,232,18"/>
+<area shape="rect" id="Node000003" href="$twz-generator_8c.html#a757ae09aeaadbefe9859cb1c137e77af" title=" " alt="" coords="111,23,193,48"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="230,38,194,38,194,33,230,33"/>
+<area shape="rect" id="Node000004" href="$twz-generator_8c.html#a621c9edb75bfe64ca2b15bf939f68055" title=" " alt="" coords="108,72,196,98"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="232,53,183,75,181,70,230,48"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="97,38,60,38,60,33,97,33"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="107,70,59,49,61,44,109,65"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="die" name="die">
+<area shape="rect" id="Node000001" title=" " alt="" coords="239,5,281,31"/>
+<area shape="rect" id="Node000002" href="$twz-point_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,21,60,21,60,15,224,15"/>
+<area shape="rect" id="Node000003" href="$twz-point_8c.html#a757ae09aeaadbefe9859cb1c137e77af" title=" " alt="" coords="108,31,191,56"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,28,192,36,190,31,224,23"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="94,34,60,26,61,21,95,29"/>
+</map>

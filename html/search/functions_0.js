@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['div_5fpower',['div_power',['../twz-generator-threaded_8c.html#a9a2cbd4f64ce0054305751682775a58e',1,'div_power(long double x, int64_t i):&#160;twz-generator-threaded.c'],['../twz-generator_8c.html#a9a2cbd4f64ce0054305751682775a58e',1,'div_power(long double x, int64_t i):&#160;twz-generator.c'],['../twz-point_8c.html#a9a2cbd4f64ce0054305751682775a58e',1,'div_power(long double x, int64_t i):&#160;twz-point.c']]],
-  ['doublecheck',['doublecheck',['../twz-generator-threaded_8c.html#a4117e98aa16d3428ad2549ea713d67fc',1,'doublecheck(void):&#160;twz-generator-threaded.c'],['../twz-generator_8c.html#a4117e98aa16d3428ad2549ea713d67fc',1,'doublecheck(void):&#160;twz-generator.c']]]
+  ['batch_5fjoin_0',['batch_join',['../twz-generator_8c.html#a8ea3b2594b147ab484a8761ce58ea301',1,'twz-generator.c']]],
+  ['batch_5fstart_1',['batch_start',['../twz-generator_8c.html#a08fee150eee3a08987a8e3dc4b432604',1,'twz-generator.c']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['v',['v',['../twz-generator-threaded_8c.html#afdec3708b8532f90a47e9d8f55aadac2',1,'v(long double y, int64_t number_set):&#160;twz-generator-threaded.c'],['../twz-generator_8c.html#afdec3708b8532f90a47e9d8f55aadac2',1,'v(long double y, int64_t number_set):&#160;twz-generator.c'],['../twz-point_8c.html#afdec3708b8532f90a47e9d8f55aadac2',1,'v(long double y, int64_t number_set):&#160;twz-point.c']]]
+  ['sign_0',['sign',['../datapoints-watkins_8c.html#a7b143e4587b9d05ff60d781880bac8ee',1,'datapoints-watkins.c']]]
 ];

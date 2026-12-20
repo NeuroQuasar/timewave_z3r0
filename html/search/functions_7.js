@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['set_5fpowers',['set_powers',['../twz-generator-threaded_8c.html#aefe480fc1bf2e63e95bc86669ae127c1',1,'set_powers(void):&#160;twz-generator-threaded.c'],['../twz-generator_8c.html#aefe480fc1bf2e63e95bc86669ae127c1',1,'set_powers(void):&#160;twz-generator.c'],['../twz-point_8c.html#aefe480fc1bf2e63e95bc86669ae127c1',1,'set_powers(void):&#160;twz-point.c']]]
+  ['prompt_5fld_0',['prompt_ld',['../twz-generator_8c.html#a621c9edb75bfe64ca2b15bf939f68055',1,'twz-generator.c']]]
 ];

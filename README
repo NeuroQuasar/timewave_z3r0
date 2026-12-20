@@ -1,15 +1,14 @@
 The purpose of this software and project is to further the
-Timewave Zero research started by Terence Mckenna and others.
+Timewave Zero research started by Terence McKenna and others.
 Calculates both with and without the infamous "Half Twist".
 
-All programs included here can calculate both BEFORE and 
+All programs included here can calculate both BEFORE and
 AFTER the zero-point.
 
-An in-depth explanation of the software can be found in a book 
+An in-depth explanation of the software can be found in a book
 called "The Invisible Landscape".
 ISBN-10: 0062506358
 ISBN-13: 978-0062506351
-
 
 The software is open-sourced / public domain and is based upon
 publicly-released software by the original Timewave Zero author.
@@ -19,8 +18,13 @@ publicly-released software by the original Timewave Zero author.
 == USAGE: ==
 
 1) Download the software
-2) Run "make"
-3) Run the produced programs
+2) Run "make"            (or "make NATIVE=1" to tune for your CPU)
+3) Run "make test"       (optional: runs the regression tests)
+4) Run the produced programs; each one accepts --help
+
+Builds with gcc or clang on Linux, macOS (Intel and Apple Silicon)
+and other POSIX systems. "make install PREFIX=/usr/local" installs
+the programs.
 
 
 == Examples: ==
@@ -29,24 +33,36 @@ Calculate the timewave from 100 days before zero-point
 with 0.1 minute resolution, at a wave-factor of 2.
 Save the output to a file named timewave.csv
 
-    ./twz-generator 100 0.1 2 > timewave.csv
+    ./twz-generator 100 0 0.1 2 > timewave.csv
 
     The timewave.csv file can then be opened in a spreadsheet
-    program, such as OpenOffice, and graphed.
-    
-    
+    program, such as LibreOffice, and graphed.
+
+
+Draw the last ten years before the zero-point as a graph
+(an SVG image that opens in any web browser)
+
+    ./twz-generator-threaded -f svg 3650 0 1440 > decade.svg
+
+
 Calculate the timewave from 0 days before zero-point
-to 1 day after the zero-point with 10e-5 minute resolution, 
-at a wave-factor of 2
+to 1 day after the zero-point with 10e-5 minute resolution,
+at a wave-factor of 2, using every CPU core
 
     ./twz-generator-threaded 0 1 10e-5 2
-    
-    
+
+
 Calculate the timewave from 2 days after the zero-point
-to 2.001 days after the zero-point with 1 minute resolution, 
+to 2.001 days after the zero-point with 1 minute resolution,
 at a wave-factor of 2
 
-    ./twz-generator -2 2.001 1 2 
+    ./twz-generator -2 2.001 1 2
+
+
+Calculate the timewave between two dates, every 12 hours,
+with a date column, for the Kelley and Watkins sets only
+
+    ./twz-generator -d -s kelley,watkins --from 1999-01-01 --to 2001-01-01 --step 720
 
 
 Calculate the timewave value at 2 days before,
@@ -54,32 +70,119 @@ Calculate the timewave value at 2 days before,
 at a wave-factor of 6
 
     ./twz-point 2 1e-12 -20.5 wf=6
-    
-    
-== Programs == 
 
- twz-point:
- Calculate the timewave value at a given point	
+
+Calculate the timewave value on a date, as CSV
+
+    ./twz-point -c 1945-08-06T08:15
+
+
+Use a different zero-point
+
+    ./twz-point -z 2012-12-21 2001-09-11
+
+
+Regenerate the 384 data points from the King Wen sequence with
+Matthew Watkins' formula, and check them against the built-in sets
+
+    ./datapoints-watkins --check
+    ./datapoints-watkins --no-half-twist --check
+
+
+== Programs ==
+
+ twz-point
+ Calculate the timewave value at given points (days or dates).
 
  twz-generator
- Calcluate a running timewave, useful for graphing.
+ Calculate a running timewave, useful for graphing.
+ Output as CSV, TSV, an SVG graph, or the pre-2.0 layout.
 
  twz-generator-threaded
- Calcluate a running timewave using multiple calculation threads
- Useful for graphing on multicore computers
+ Same as twz-generator, but uses every CPU core by default.
+ (twz-generator -j N also uses N threads.)
+
+ datapoints-watkins
+ Generates the 384 data points with Matthew Watkins' formula.
+
+All programs share one calculation core: twz.c / twz.h.
 
 
- 
+== Common options ==
+
+ -w N        wave factor 2-10000 (default 64)
+ -s LIST     number sets: kelley,watkins,sheliak,huangti, or k,w,s,h, or all
+ -z DATE     zero point (default 2012-12-21T11:11:00Z)
+ -p N        significant digits to print
+ --legacy    use the original series stopping rule (see below)
+
+Dates are UTC: YYYY-MM-DD, YYYY-MM-DDTHH:MM or YYYY-MM-DDTHH:MM:SS.
+
+
+== Number sets ==
+
+ Kelley    McKenna's original data, with the half twist (DATA/DATA.TW1)
+ Watkins   the half twist removed (DATA/DATA.TW2)
+ Sheliak   John Sheliak's revision (DATA/DATA.TW3)
+ Huang Ti  without the half twist (DATA/DATA.TW4)
+
+Watkins' formula, with its half-twist sign terms, reproduces the
+Kelley set at 383 of 384 points; at index 119 it gives 32 where
+DATA.TW1 has 22. Without the sign terms it reproduces the Watkins
+set exactly. The data files are left unchanged.
+
+
+== Version 2.0 ==
+
+Bug fixes (these change some output; see "--legacy" below):
+
+ * After the zero-point, the programs read outside the number-set
+   arrays (a negative index), so "after" values were garbage. The
+   number sets are now treated as repeating every 384 points, which
+   gives a defined value for every date after the zero-point.
+ * The calculation read past the end of its 64-entry table of
+   powers. This produced "nan" values in normal runs (for example
+   twz-generator 30 0 60 64) and garbage at small wave factors.
+ * The fine-scale series stopped at the first term that was exactly
+   zero, dropping every later term. Values could be off by 0.4% or
+   more. The series now stops once the remaining terms cannot change
+   the result.
+ * Double-precision fmod()/floor() were applied to long double values,
+   discarding the extra precision. fmodl()/floorl() are used now.
+ * datapoints-watkins: a misplaced comma made C drop the 6*(9-...)
+   term, so 347 of the 384 values it printed were wrong.
+ * twz-generator-threaded could hang: its threads busy-waited on
+   unsynchronised flags. It now splits the rows between threads and
+   gives output identical to twz-generator.
+ * The time column drifted as the step was subtracted repeatedly;
+   each row is now calculated as start - n * step.
+ * A time step of 0 looped forever; it is now rejected.
+ * The makefile only built on x86 (-msse2, -mmmx); it now builds on
+   any CPU, including Apple Silicon.
+
+New features:
+
+ * Date input and output, and a configurable zero-point
+ * SVG graph output (twz-generator -f svg)
+ * CSV / TSV output with a header row, and set selection
+ * Any number of threads (-j), output identical to the serial program
+ * datapoints-watkins can generate the no-half-twist set and check
+   its output against the built-in data
+ * Regression tests (make test)
+ * --help and --version for every program
+
+--legacy keeps the original rule for stopping the series. With
+"-f legacy" as well, twz-generator reproduces the pre-2.0 output,
+apart from the rows that were nan and the drift in the time column.
+
+
 == Upgrades to the Original Code ==
- 
- * Can calculate Timewave before and AFTER the zero point 
+
+ * Can calculate Timewave before and AFTER the zero point
  * Can calculate a Window of the timewave data
- * Calculates and prints timewave values with 16 significant digits
- * Optimized code specifically for Intel/AMD x86_64 CPU's (most common today)
+ * Prints values with the full precision of long double
  * Better calculation precision than original code
- * 32-bit integer variables upgraded to 64-bit (uint64_t)
- * 64-bit floating point variables upgraded to extended-precision 80-bit (long double)
- * Switched floating-point calculations to SSE, freeing the FPU registers
- * Enabled MMX optimizations (uses freed FPU registers)
- * Make use of SSE2 CPU optimizations
- 
+ * 32-bit integer variables upgraded to 64-bit
+ * 64-bit floating point variables upgraded to extended-precision
+   80-bit (long double) where the CPU supports it
+ * Multithreaded generator for multicore computers
