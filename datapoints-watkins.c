@@ -16,9 +16,10 @@
  *    "half twist"); this reproduces the Watkins number set exactly.
  *  - --check compares the generated values against the built-in data.
  *
- * With the half twist the formula reproduces DATA/DATA.TW1 (Kelley) at
- * 383 of 384 points; it gives 32 at index 119 where the data file has 22.
- * Without the half twist it reproduces DATA/DATA.TW2 (Watkins) exactly.
+ * With the half twist the formula reproduces DATA/DATA.TW1 (Kelley)
+ * exactly; without it, DATA/DATA.TW2 (Watkins) exactly. (Index 119 of
+ * DATA.TW1 used to read 22; the formula gives 32, and the file now
+ * holds 32.)
  *
  * Public domain (Unlicense). See LICENSE.
  */

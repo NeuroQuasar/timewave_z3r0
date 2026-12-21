@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ypos_0',['YPOS',['../twz-generator_8c.html#ae01ef8cdbf023a126f67ce3ea031ffd1',1,'twz-generator.c']]]
+  ['xpos_0',['XPOS',['../twz-generator_8c.html#a0c330fd6b8b952db3ed33c05146b1d81',1,'twz-generator.c']]]
 ];

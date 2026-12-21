@@ -5,6 +5,7 @@ var twz_generator_8c =
     [ "BLOCK_ROWS", "twz-generator_8c.html#af323dd9bb29c13ef968b72ff8d1da46c", null ],
     [ "DEFAULT_THREADS", "twz-generator_8c.html#af3f16d9b8a1ac1802eea6524155052c9", null ],
     [ "PROG", "twz-generator_8c.html#a60a12235056da679c8976cec1faa66e2", null ],
+    [ "ROW_DAYS", "twz-generator_8c.html#ab48eedddb3fce275b41fa2680b1b3137", null ],
     [ "SVG_MAX_ROWS", "twz-generator_8c.html#a001e6771afc20064a0d69608000cff27", null ],
     [ "XPOS", "twz-generator_8c.html#a0c330fd6b8b952db3ed33c05146b1d81", null ],
     [ "YPOS", "twz-generator_8c.html#ae01ef8cdbf023a126f67ce3ea031ffd1", null ],

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['svg_5fmax_5frows_0',['SVG_MAX_ROWS',['../twz-generator_8c.html#a001e6771afc20064a0d69608000cff27',1,'twz-generator.c']]]
+  ['row_5fdays_0',['ROW_DAYS',['../twz-generator_8c.html#ab48eedddb3fce275b41fa2680b1b3137',1,'twz-generator.c']]]
 ];
