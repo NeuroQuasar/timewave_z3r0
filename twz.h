@@ -12,7 +12,7 @@
 
 #include <stdint.h>
 
-#define TWZ_VERSION        "2.0.0"
+#define TWZ_VERSION        "2.1.0"
 
 #define TWZ_NUM_SETS        4    /**< Number of built-in number sets      */
 #define TWZ_NUM_DATA_POINTS 384  /**< Data points per number set          */

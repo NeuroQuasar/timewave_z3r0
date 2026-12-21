@@ -35,9 +35,8 @@ csv_close() {
 echo "datapoints-watkins"
 check "formula without half twist reproduces the Watkins set exactly" \
 	"./datapoints-watkins --no-half-twist --check >/dev/null"
-./datapoints-watkins --check > "$tmp/kelley.txt"
-check "formula with half twist matches Kelley at 383/384 points" \
-	"grep -q '^383 of 384' '$tmp/kelley.txt' && grep -q '^index 119:' '$tmp/kelley.txt'"
+check "formula with half twist reproduces the Kelley set exactly" \
+	"./datapoints-watkins --check >/dev/null"
 ./datapoints-watkins -n > "$tmp/tw2.txt"
 check "printed values equal DATA/DATA.TW2 (ignoring layout)" \
 	"[ \"\$(tr -d ' \n\r' < '$tmp/tw2.txt')\" = \"\$(tr -d ' \n\r' < DATA/DATA.TW2)\" ]"

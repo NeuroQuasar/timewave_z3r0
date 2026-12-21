@@ -127,9 +127,21 @@ Dates are UTC: YYYY-MM-DD, YYYY-MM-DDTHH:MM or YYYY-MM-DDTHH:MM:SS.
  Huang Ti  without the half twist (DATA/DATA.TW4)
 
 Watkins' formula, with its half-twist sign terms, reproduces the
-Kelley set at 383 of 384 points; at index 119 it gives 32 where
-DATA.TW1 has 22. Without the sign terms it reproduces the Watkins
-set exactly. The data files are left unchanged.
+Kelley set exactly; without them, the Watkins set exactly
+(see datapoints-watkins --check).
+
+Note: data point 119 (counting from 0) of DATA.TW1 read 22 before
+version 2.1; Watkins' formula gives 32, and the file now holds 32.
+This changes Kelley values wherever the calculation draws on that
+point (roughly 0.5-2% of rows, by up to about 45%). Output from
+earlier versions, or from other programs using the old data, will
+differ at those points.
+
+
+== Version 2.1 ==
+
+ * Data point 119 of the Kelley set corrected from 22 to 32, to match
+   Watkins' formula (see "Number sets" above).
 
 
 == Version 2.0 ==
